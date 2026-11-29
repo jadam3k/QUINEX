@@ -1,0 +1,38 @@
+﻿References,Description,Manufacturer Part Number,LCSC Code,Product URL,Required Quantity,Purchase Quantity,Unit Price,Line Total,Currency,Notes
+"C1, C2, C3, C4, C5, C6, C49, C56","100 nF ceramic capacitor, 0603, 50 V, X7R, +/-10%",AC0603KRX7R9BB104,C149620,https://www.lcsc.com/product-detail/C149620.html,8,50,0.0122,0.61,USD,From LCSC cart export 2026-11-27. Cart line total rounded to cents.
+"C7, C9, C10, C11, C12, C13, C14, C15, C16, C17, C18, C19, C20, C21, C22, C25, C27, C28, C29, C30, C33, C34, C35, C38","10 nF ceramic capacitor, 0402",CL05B103KB5NNNC,C15195,https://www.lcsc.com/product-detail/C15195.html,24,100,0.0033,0.33,USD,From LCSC cart export 2026-11-27. Cart line total rounded to cents.
+"C36, C39, C54","1 uF ceramic capacitor, 0603, 25 V, X5R",CL10A105KA8NNNC,C5673,https://www.lcsc.com/product-detail/C5673.html,3,50,0.0293,1.47,USD,From LCSC cart export 2026-11-27. Cart line total rounded to cents.
+"C37, C40","1 nF ceramic capacitor, 0402",0402B102K500NT,C1523,https://www.lcsc.com/product-detail/C1523.html,2,100,0.0017,0.17,USD,From LCSC cart export 2026-11-27. Cart line total rounded to cents.
+"C41, C42, C53, C59","10 uF ceramic capacitor, 0805",CL21A106KAYNNNE,C15850,https://www.lcsc.com/product-detail/C15850.html,4,20,0.0309,0.62,USD,From LCSC cart export 2026-11-27. Cart line total rounded to cents.
+"C43, C44","15 pF ceramic capacitor, 0603, 50 V, C0G",CL10C150JB8NNNC,C1644,https://www.lcsc.com/product-detail/C1644.html,2,50,0.0112,0.56,USD,From LCSC cart export 2026-11-27. Cart line total rounded to cents.
+"C50, C51, C52, C57, C58","22 uF ceramic capacitor, 1206",CL31A226KAHNNNE,C12891,https://www.lcsc.com/product-detail/C12891.html,5,20,0.0775,1.55,USD,From LCSC cart export 2026-11-27. Cart line total rounded to cents.
+C60,"100 pF ceramic capacitor, 0603",C0603C101F5GACTU,C2167591,https://www.lcsc.com/product-detail/C2167591.html,1,5,0.1684,0.84,USD,From LCSC cart export 2026-11-27. Cart line total rounded to cents.
+C55,"1 nF ceramic capacitor, 1206",1206B102K202NT,C9196,https://www.lcsc.com/product-detail/C9196.html,1,30,0.0159,0.48,USD,From LCSC cart export 2026-11-27. Cart line total rounded to cents.
+D1,"Semtech switching diode, SOD-123",1N4148W,C81598,https://www.lcsc.com/product-detail/C81598.html,1,50,0.0116,0.58,USD,From LCSC cart export 2026-11-27. Cart line total rounded to cents.
+DC1,XKB through-hole DC barrel jack,DC-005-5A-2.0,C381116,https://www.lcsc.com/product-detail/C381116.html,1,5,0.2290,1.15,USD,From LCSC cart export 2026-11-27. Cart line total rounded to cents.
+"J1, J2, J3, J4, J5, J6",HanRun shielded through-hole RJ45 jack with magnetics,HR911130A,C54408,https://www.lcsc.com/product-detail/C54408.html,6,6,2.4857,14.91,USD,From LCSC cart export 2026-11-27. Cart line total rounded to cents.
+"L1, L2","1 µH power inductor, 1008",IHHP1008AZER1R0M01,C2041556,https://www.lcsc.com/product-detail/C2041556.html,2,5,0.2051,1.03,USD,From LCSC cart export 2026-11-27. Cart line total rounded to cents.
+L4,"2.2 uH shielded power inductor, 5.4 x 5.2 x 3.0 mm, +/-20%",FXL0530-2R2-M,C177247,https://www.lcsc.com/product-detail/C177247.html,1,5,0.2667,1.33,USD,From LCSC cart export 2026-11-27. Cart line total rounded to cents.
+L5,"6.8 uH shielded power inductor, 5.4 x 5.2 mm",FXL0530-6R8-M,C177249,https://www.lcsc.com/product-detail/C177249.html,1,5,0.2469,1.23,USD,From LCSC cart export 2026-11-27. Cart line total rounded to cents.
+R1,"2.49 kΩ resistor, 0603, 0.1 W, ±1%",RC0603FR-072K49L,C108190,https://www.lcsc.com/product-detail/C108190.html,1,100,0.0026,0.26,USD,From LCSC cart export 2026-11-27. Cart line total rounded to cents.
+R2,"30 kΩ resistor, 0603",0603WAF3002T5E,C22984,https://www.lcsc.com/product-detail/C22984.html,1,100,0.0017,0.17,USD,From LCSC cart export 2026-11-27. Cart line total rounded to cents.
+R3,"80.6 kΩ resistor, 0603",0603WAF8062T5E,C23249,https://www.lcsc.com/product-detail/C23249.html,1,100,0.0016,0.16,USD,From LCSC cart export 2026-11-27. Cart line total rounded to cents.
+R4,"100 kΩ resistor, 0603",0603WAF1003T5E,C25803,https://www.lcsc.com/product-detail/C25803.html,1,100,0.0026,0.26,USD,From LCSC cart export 2026-11-27. Cart line total rounded to cents.
+"R5, R6, R7, R8, R9, R10, R11, R12, R14, R16, R17, R20, R23, R26, R27, R32, R33","4.7 kΩ resistor, 0603",0603WAF4701T5E,C23162,https://www.lcsc.com/product-detail/C23162.html,17,100,0.0018,0.18,USD,From LCSC cart export 2026-11-27. Cart line total rounded to cents.
+"R13, R15, R18, R19, R21, R22, R24, R25, R28, R29, R30, R31","470 Ω resistor, 0603, 0.1 W, ±1%",0603WAF4700T5E,C23179,https://www.lcsc.com/product-detail/C23179.html,12,100,0.0019,0.19,USD,From LCSC cart export 2026-11-27. Cart line total rounded to cents.
+R34,"196 kOhm feedback resistor, 0603",0603WAF1963T5E,C22930,https://www.lcsc.com/product-detail/C22930.html,1,100,0.0027,0.27,USD,From LCSC cart export 2026-11-27. Cart line total rounded to cents.
+R35,"62 kOhm feedback resistor, 0603",0603WAF6202T5E,C23221,https://www.lcsc.com/product-detail/C23221.html,1,100,0.0028,0.28,USD,From LCSC cart export 2026-11-27. Cart line total rounded to cents.
+U1,"Realtek Ethernet switch controller, exposed-pad LQFP-128",RTL8370N-VB-CG,C2803243,https://www.lcsc.com/product-detail/C2803243.html,1,1,5.3647,5.36,USD,From LCSC cart export 2026-11-27. Cart line total rounded to cents.
+U4,"Adjustable buck regulator, AP63201WU-7, TSOT-23-6",AP63201WU-7,C2071044,https://www.lcsc.com/product-detail/C2071044.html,1,1,1.0420,1.04,USD,From LCSC cart export 2026-11-27. Cart line total rounded to cents.
+U3,"Diodes Incorporated adjustable buck regulator, TSOT-23-6",AP63301WU-7,C2158003,https://www.lcsc.com/product-detail/C2158003.html,1,1,0.9594,0.96,USD,From LCSC cart export 2026-11-27. Cart line total rounded to cents.
+X1,"YXC 25 MHz, 12 pF, 4-pad crystal",X322525MOB4SI,C9006,https://www.lcsc.com/product-detail/C9006.html,1,5,0.0865,0.43,USD,From LCSC cart export 2026-11-27. Cart line total rounded to cents.
+,LCSC COMPONENT LINE SUBTOTAL,,,,,,,36.42,USD,
+,LCSC checkout display reconciliation,,,,1,1,0.09,0.09,USD,Difference between rounded cart-export item lines ($36.42) and screenshot merchandise subtotal ($36.51); not an additional product.
+,LCSC merchandise discount,,,,1,1,-0.09,-0.09,USD,Shown on user checkout screenshot.
+,LCSC shipping fee,,,,1,1,12.83,12.83,USD,Global Direct Standard Line shown on user checkout screenshot.
+,LCSC CART TOTAL,,,,,,,49.25,USD,
+,"JLCPCB PCB fabrication, four layers, 90.75 x 65 mm",,,,1,1,8.00,8.00,USD,User quote screenshot.
+,JLCPCB shipping estimate,,,,1,1,6.29,6.29,USD,User quote screenshot.
+,JLCPCB customs duties and taxes,,,,1,1,8.85,8.85,USD,User quote screenshot.
+,JLCPCB PCB DELIVERED TOTAL,,,,,,,23.14,USD,
+,CURRENT QUOTED SUBTOTAL — PCB AND LCSC CART,,,,,,,72.39,USD,"Case printing, screws, feet, PSU and cables still need a quote before a full funding request."

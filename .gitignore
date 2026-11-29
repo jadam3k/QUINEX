@@ -1,0 +1,22 @@
+# KiCad local settings, locks, and recovery files
+*.kicad_prl
+~*.lck
+.history/
+*-backups/
+_autosave-*
+*.kicad_pcb-bak
+*.kicad_sch-bak
+fp-info-cache
+
+# Existing autorouter work files and superseded schematic export
+/QuinexPCB/freerouting.dsn
+/QuinexPCB/temp-freerouting.dsn
+/QuinexPCB/freeroeuting.ses
+/QuinexPCB/QuinexPCB.pdf
+
+# Local operating-system files and credentials
+Thumbs.db
+.DS_Store
+.env
+.env.*
+!.env.example
