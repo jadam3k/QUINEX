@@ -127,11 +127,11 @@ This is a whole-sheet reference for the final schematic review. It does not show
 
 I made the four-layer board outline and planned the mounting holes. The finished outline is about 90.75 by 65 mm. I needed room for the case fasteners and the connector bodies, not just for copper.
 
-The board boundary and holes are mechanical constraints as well as an electrical canvas. If these move late, the enclosure and connector openings also have to move.
+The board boundary and holes are mechanical constraints as well as an electrical canvas. The image below isolates Edge.Cuts; the mounting holes remain visible in the editable PCB source. If these move late, the enclosure and connector openings also have to move.
 
 **Estimated time:** 1 hour.
 
-![Current-design reference for note 12](assets/pcb-layout.svg)
+![Current Edge.Cuts outline from KiCad](assets/journal/pcb-outline.svg)
 
 
 ## Design note #13: PCB: RJ45 row placement
@@ -189,29 +189,7 @@ Top copper was the first routing view I could inspect directly. The dense area a
 ![Current-design reference for note 17](assets/routing-f-cu.svg)
 
 
-## Design note #18: Routing: In1.Cu
-
-I continued the four-layer routing on the first inner copper layer. I checked how the vias and the layer changes connected back to the top side.
-
-Inner layer one is shown separately so the stackup does not become one unreadable pile of lines. Vias and layer changes were part of the review.
-
-**Estimated time:** 1.5 hours.
-
-![Current-design reference for note 18](assets/routing-in1-cu.svg)
-
-
-## Design note #19: Routing: In2.Cu
-
-I worked through the second inner copper layer separately. Having two inner layers helped me keep the board compact, but it also meant checking what each layer was really doing instead of just staring at the top.
-
-Inner layer two had its own job in the four-layer board. Keeping the exports separate makes it possible to spot a mistake on one layer without hiding it under another.
-
-**Estimated time:** 1.5 hours.
-
-![Current-design reference for note 19](assets/routing-in2-cu.svg)
-
-
-## Design note #20: Routing: B.Cu
+## Design note #18: Routing: B.Cu
 
 I finished the bottom copper connections and checked them with the rest of the stackup. The rear view also helped me see the through-hole connector pins and mounting area.
 
@@ -219,10 +197,10 @@ The bottom export shows the other side of the through-hole sockets and the remai
 
 **Estimated time:** 2 hours.
 
-![Current-design reference for note 20](assets/routing-b-cu.svg)
+![Current-design reference for note 18](assets/routing-b-cu.svg)
 
 
-## Design note #21: PCB: review and exports
+## Design note #19: PCB: review and exports
 
 I reviewed the layout and generated the current PCB images and production output. The repo includes the editable KiCad project plus a production ZIP, BOM and placement-related files. These are digital design outputs, not proof of a built board.
 
@@ -230,10 +208,10 @@ The PCB export and render show the current revision. Manufacturing files should 
 
 **Estimated time:** 1 hour.
 
-![Current-design reference for note 21](docs/renders/pcb-rear.png)
+![Current-design reference for note 19](docs/renders/pcb-rear.png)
 
 
-## Design note #22: CAD: desk enclosure
+## Design note #20: CAD: desk enclosure
 
 I designed the printable case around the board and its connectors. The PCB needs to sit on actual supports, with openings for the RJ45 row and the DC jack. The case can stand on a desk with rubber feet.
 
@@ -241,10 +219,10 @@ The desk case needs supports for the PCB and openings that still let fingers and
 
 **Estimated time:** 1.5 hours.
 
-![Current-design reference for note 22](assets/case-assembly.png)
+![Current-design reference for note 20](assets/case-assembly.png)
 
 
-## Design note #23: CAD: removable DIN mount
+## Design note #21: CAD: removable DIN mount
 
 I added the DIN 35 mm mounting option as a removable part. I wanted the same switch to work on a desk without a giant rail clip hanging off it. The assembled CAD view shows the current case idea.
 
@@ -252,10 +230,10 @@ The removable rail mount is a separate mechanical option. That lets the same enc
 
 **Estimated time:** 1.5 hours.
 
-![Current-design reference for note 23](docs/renders/enclosure-studio.png)
+![Current-design reference for note 21](docs/renders/enclosure-studio.png)
 
 
-## Design note #24: CAD and PCB presentation
+## Design note #22: CAD and PCB presentation
 
 I exported the assembly STEP, kept the editable Fusion design and made PCB/case renders for the README. I checked that the images show the current connector positions rather than an older 3D view.
 
@@ -263,10 +241,10 @@ These renders are presentation material made from the current CAD and PCB. They 
 
 **Estimated time:** 1 hour.
 
-![Current-design reference for note 24](docs/renders/pcb-front.png)
+![Current-design reference for note 22](docs/renders/pcb-front.png)
 
 
-## Design note #25: BOM and order cost
+## Design note #23: BOM and order cost
 
 I matched the electronic parts to the BOM and the LCSC cart, then kept the PCB quote separate. The README shows the quoted order totals and what is not included yet, like printing and fasteners.
 
@@ -274,10 +252,10 @@ The cart image records a quoted purchase total, not a price that stays valid for
 
 **Estimated time:** 1.5 hours.
 
-![Current-design reference for note 25](assets/costs/lcsc-checkout-2026-11-27.png)
+![Current-design reference for note 23](assets/costs/lcsc-checkout-2026-11-27.png)
 
 
-## Design note #26: Repository and manufacturing files
+## Design note #24: Repository and manufacturing files
 
 I uploaded the editable KiCad/CAD sources, images, BOM and production files. The source and manufacturing exports are both in the repo. Uploading them does not tell us how long the earlier design work took.
 
@@ -285,12 +263,14 @@ The production ZIP and CSV files are outputs from the editable PCB source. This 
 
 **Estimated time:** 30 minutes.
 
-![Current-design reference for note 26](docs/renders/pcb-top.png)
+![Current-design reference for note 24](docs/renders/pcb-top.png)
 
 
 ## About the times and pictures
 
-The rounded estimates above total **30 hours**. They are my best retrospective guess for the design tasks, not a record of hours actually tracked. Every image is a relevant view of the **current** design, not proof of what existed at the time of an older note. I still need real dated assembly photos, measurements and test results when the board is built.
+After removing the two quick inner-layer notes, the rounded estimates above total **27 hours**. They are my best retrospective guess for the design tasks, not a record of hours actually tracked. Every image is a relevant view of the **current** design, not proof of what existed at the time of an older note. I still need real dated assembly photos, measurements and test results when the board is built.
+
+
 
 
 
