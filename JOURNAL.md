@@ -241,17 +241,3 @@ The production ZIP and CSV files are outputs from the editable PCB source. This 
 
 ![Current-design reference for note 24](docs/renders/pcb-top.png)
 
-
-## About the times and pictures
-
-After removing the two quick inner-layer notes, the rounded estimates above total **27 hours**. They are my best retrospective guess for the design tasks, not a record of hours actually tracked. Every image is a relevant view of the **current** design, not proof of what existed at the time of an older note. I still need real dated assembly photos, measurements and test results when the board is built.
-
-
-
-
-
-
-
-
-
-
