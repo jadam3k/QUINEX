@@ -8,7 +8,7 @@ I wanted a six-port switch I could actually use at home. The basic shape of the 
 
 The image below is only a look at the finished digital assembly. It shows where the idea ended up, not what was on my screen on day one.
 
-**Rough effort:** about 1 hour.
+**Estimated time:** 1 hour.
 
 ![Current-design reference for note 01](docs/renders/enclosure-studio.png)
 
@@ -19,7 +19,7 @@ I settled on the RTL8370N-VB-CG, RJ45 sockets with magnetics, a DC jack and two 
 
 The important thing here was matching the electrical job of each part to its footprint and physical size. The switch and the sockets set most of the board's shape before routing even started.
 
-**Rough effort:** about 1 hour.
+**Estimated time:** 1 hour.
 
 ![Current-design reference for note 02](assets/journal/switch-controller.svg)
 
@@ -30,7 +30,7 @@ I started the power drawing with DC1 and the 5 V net. This is the entry point fo
 
 The jack itself is a simple part. The useful check was following its 5 V and ground connections into the rest of the supply, not spending a whole hour drawing a jack symbol.
 
-**Rough effort:** about 30 minutes.
+**Estimated time:** 30 minutes.
 
 ![Current-design reference for note 03](assets/journal/dc-input.svg)
 
@@ -41,7 +41,7 @@ I drew the AP63201WU section with L5, input and output capacitors and the feedba
 
 The feedback divider and the SW/BST side need more care than the input label. A small wiring mistake here would affect the whole 3.3 V rail, so this was one of the denser schematic blocks.
 
-**Rough effort:** about 2 hours.
+**Estimated time:** 2 hours.
 
 ![Current-design reference for note 04](assets/journal/regulator-3v3.svg)
 
@@ -52,7 +52,7 @@ Then I added the AP63301WU section for the 1.1 V rail. It needed its own inducto
 
 I kept this regulator separate from the 3.3 V section so the two inductors and resistor values would not get mixed up. Similar-looking power blocks are where copy mistakes hide.
 
-**Rough effort:** about 2 hours.
+**Estimated time:** 2 hours.
 
 ![Current-design reference for note 05](assets/journal/regulator-1v1.svg)
 
@@ -63,7 +63,7 @@ I went back over the power sections, including the bootstrap capacitor connectio
 
 The current schematic shows the corrected regulator connections. This note is about reviewing those nodes, not a claim that I measured a working supply on a real board.
 
-**Rough effort:** about 1 hour.
+**Estimated time:** 1 hour.
 
 ![Current-design reference for note 06](assets/journal/regulator-3v3.svg)
 
@@ -74,7 +74,7 @@ I added the main switch symbol and its supply connections, then named the port s
 
 Power pins, MDI pairs and LED pins all meet in this one device. The tricky bit was keeping a consistent naming pattern across six ports so the schematic stayed readable.
 
-**Rough effort:** about 3 hours.
+**Estimated time:** 3 hours.
 
 ![Current-design reference for note 07](assets/journal/switch-controller.svg)
 
@@ -85,7 +85,7 @@ I connected X1 and the nearby clock parts to the switch. The crystal area is sma
 
 The clock area was shorter to draw than the Ethernet sections. It still needed a close look because the switch depends on this signal to start.
 
-**Rough effort:** about 1 hour.
+**Estimated time:** 1 hour.
 
 ![Current-design reference for note 08](assets/journal/clock.svg)
 
@@ -96,7 +96,7 @@ I added the first group of HR911130A connectors and mapped their Ethernet pairs 
 
 This group introduced the pattern for the repeated sockets. I followed the pair names from the switch to the magnetics instead of treating every RJ45 symbol as interchangeable.
 
-**Rough effort:** about 1 hour.
+**Estimated time:** 1 hour.
 
 ![Current-design reference for note 09](assets/journal/rj45-ports-top.svg)
 
@@ -107,7 +107,7 @@ I repeated the port connections for the remaining sockets and their LED signals,
 
 The later connector blocks were repetitive, which made them quicker to draw but easier to mislabel. I checked the port number and LED names as a pair.
 
-**Rough effort:** about 2 hours.
+**Estimated time:** 2 hours.
 
 ![Current-design reference for note 10](assets/journal/rj45-ports-middle.svg)
 
@@ -118,7 +118,7 @@ I reviewed the current schematic as a whole: power, clock, switch and six ports.
 
 This is a whole-sheet reference for the final schematic review. It does not show how the page looked during the original session.
 
-**Rough effort:** about 1 hour.
+**Estimated time:** 1 hour.
 
 ![Current-design reference for note 11](assets/schematic/QuinexPCB.svg)
 
@@ -129,7 +129,7 @@ I made the four-layer board outline and planned the mounting holes. The finished
 
 The board boundary and holes are mechanical constraints as well as an electrical canvas. If these move late, the enclosure and connector openings also have to move.
 
-**Rough effort:** about 1 hour.
+**Estimated time:** 1 hour.
 
 ![Current-design reference for note 12](assets/pcb-layout.svg)
 
@@ -140,7 +140,7 @@ I lined up the five front-facing RJ45 sockets and placed the other socket to fit
 
 The front RJ45 row sets the edge of the enclosure. Spacing those large through-hole parts was a mechanical placement task before it became a routing task.
 
-**Rough effort:** about 1 hour.
+**Estimated time:** 1 hour.
 
 ![Current-design reference for note 13](assets/journal/pcb-rj45-row.svg)
 
@@ -151,7 +151,7 @@ I placed U1 and X1 on the board and kept the clock section close to the switch. 
 
 U1 and X1 are shown in the current layout. Keeping the clock parts near the switch made more sense than placing them wherever a gap appeared.
 
-**Rough effort:** about 1 hour.
+**Estimated time:** 1 hour.
 
 ![Current-design reference for note 14](assets/journal/pcb-switch-area.svg)
 
@@ -162,7 +162,7 @@ I placed the two buck sections and DC jack around the rest of the board. The inp
 
 The regulators and jack had to fit around the large connector footprints. This is placement only; the routing work has its own entries below.
 
-**Rough effort:** about 1 hour.
+**Estimated time:** 1 hour.
 
 ![Current-design reference for note 15](assets/journal/pcb-power-area.svg)
 
@@ -173,7 +173,7 @@ I placed the passives and looked over the footprints in the 3D view. Some import
 
 The 3D view helped catch imported model offsets. That is different from moving the electrical footprint, because a nice render must still agree with the actual pads.
 
-**Rough effort:** about 2 hours.
+**Estimated time:** 2 hours.
 
 ![Current-design reference for note 16](docs/renders/pcb-top.png)
 
@@ -184,7 +184,7 @@ I routed the top copper around the placed parts. This layer carries a lot of the
 
 Top copper was the first routing view I could inspect directly. The dense area around the switch takes more work than a straight power line, no surprise there.
 
-**Rough effort:** about 3 hours.
+**Estimated time:** 3 hours.
 
 ![Current-design reference for note 17](assets/routing-f-cu.svg)
 
@@ -195,7 +195,7 @@ I continued the four-layer routing on the first inner copper layer. I checked ho
 
 Inner layer one is shown separately so the stackup does not become one unreadable pile of lines. Vias and layer changes were part of the review.
 
-**Rough effort:** about 2 hours.
+**Estimated time:** 2 hours.
 
 ![Current-design reference for note 18](assets/routing-in1-cu.svg)
 
@@ -206,7 +206,7 @@ I worked through the second inner copper layer separately. Having two inner laye
 
 Inner layer two had its own job in the four-layer board. Keeping the exports separate makes it possible to spot a mistake on one layer without hiding it under another.
 
-**Rough effort:** about 2 hours.
+**Estimated time:** 2 hours.
 
 ![Current-design reference for note 19](assets/routing-in2-cu.svg)
 
@@ -217,7 +217,7 @@ I finished the bottom copper connections and checked them with the rest of the s
 
 The bottom export shows the other side of the through-hole sockets and the remaining tracks. It is also a good reminder that the back of the PCB is real, not free space.
 
-**Rough effort:** about 3 hours.
+**Estimated time:** 3 hours.
 
 ![Current-design reference for note 20](assets/routing-b-cu.svg)
 
@@ -228,7 +228,7 @@ I reviewed the layout and generated the current PCB images and production output
 
 The PCB export and render show the current revision. Manufacturing files should always be regenerated if the board source changes later.
 
-**Rough effort:** about 1 hour.
+**Estimated time:** 1 hour.
 
 ![Current-design reference for note 21](docs/renders/pcb-rear.png)
 
@@ -239,7 +239,7 @@ I designed the printable case around the board and its connectors. The PCB needs
 
 The desk case needs supports for the PCB and openings that still let fingers and cables reach the connectors. A box with six sockets trapped inside would be a pretty bad switch.
 
-**Rough effort:** about 3 hours.
+**Estimated time:** 3 hours.
 
 ![Current-design reference for note 22](assets/case-assembly.png)
 
@@ -250,7 +250,7 @@ I added the DIN 35 mm mounting option as a removable part. I wanted the same swi
 
 The removable rail mount is a separate mechanical option. That lets the same enclosure work on a desk without needing a rail just to keep it upright.
 
-**Rough effort:** about 2 hours.
+**Estimated time:** 2 hours.
 
 ![Current-design reference for note 23](docs/renders/enclosure-studio.png)
 
@@ -261,7 +261,7 @@ I exported the assembly STEP, kept the editable Fusion design and made PCB/case 
 
 These renders are presentation material made from the current CAD and PCB. They are useful for explaining the project, but they are not build photos.
 
-**Rough effort:** about 1 hour.
+**Estimated time:** 1 hour.
 
 ![Current-design reference for note 24](docs/renders/pcb-front.png)
 
@@ -272,7 +272,7 @@ I matched the electronic parts to the BOM and the LCSC cart, then kept the PCB q
 
 The cart image records a quoted purchase total, not a price that stays valid forever. The BOM also distinguishes what is fitted on one board from minimum purchase quantities.
 
-**Rough effort:** about 1 hour.
+**Estimated time:** 1 hour.
 
 ![Current-design reference for note 25](assets/costs/lcsc-checkout-2026-11-27.png)
 
@@ -283,14 +283,15 @@ I uploaded the editable KiCad/CAD sources, images, BOM and production files. The
 
 The production ZIP and CSV files are outputs from the editable PCB source. This step is about preparing a reproducible order, not claiming the physical board is assembled.
 
-**Rough effort:** about 1 hour.
+**Estimated time:** 1 hour.
 
 ![Current-design reference for note 26](docs/renders/pcb-top.png)
 
 
 ## About the times and pictures
 
-The rounded estimates above total **about 40.5 hours**. They are my best retrospective guess for the design tasks, not a record of hours actually tracked. Every image is a relevant view of the **current** design, not proof of what existed at the time of an older note. I still need real dated assembly photos, measurements and test results when the board is built.
+The rounded estimates above total **40.5 hours**. They are my best retrospective guess for the design tasks, not a record of hours actually tracked. Every image is a relevant view of the **current** design, not proof of what existed at the time of an older note. I still need real dated assembly photos, measurements and test results when the board is built.
+
 
 
 
