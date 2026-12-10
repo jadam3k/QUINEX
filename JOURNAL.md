@@ -1,99 +1,96 @@
-# QUINEX build journal
+# QUINEX design journal
 
-> Retrospective notes made from the current KiCad, CAD and repo files. I didn't keep hourly entries while designing it. The time ranges below are retrospective guesses about the effort, not tracked hours or proof of time worked. The images show the current design, not snapshots taken at each step. This journal covers the design stage; it doesn't claim that the board has been assembled or tested.
+These are retrospective notes from the editable KiCad and CAD files. The screenshots are cropped from the current KiCad schematic export or current PCB exports, so each one shows the part I'm talking about. They are **not** dated screenshots of earlier work sessions. I didn't record each hour when I did this work, and I can't recover those hours from the two Git import commits. The time for these older steps is therefore **not recorded**.
 
-## Idea and planning — estimated time: 1–2 hours
+## 1. The idea and the board plan
 
-I wanted a six port switch that I could use at home. The plan was a proper PCB plus a case that works on a desk and on a DIN rail. I picked the RTL8370N-VB-CG for the switch and planned around its power and Ethernet connections.
+I wanted a six port switch for home use, with a case that could sit on my desk or clip onto a DIN 35 mm rail. I planned one four layer board with the switch chip, power stages, six RJ45 sockets and a DC input. I had to make the connector row and the case fit together, which sounded easier before I looked at six actual RJ45 models.
 
-![Current assembled design](docs/renders/enclosure-studio.png)
+**Time:** not recorded.
 
-Next was the schematic. There were quite a lot of connections waiting for me.
+![Current PCB component placement](assets/pcb-layout.svg)
 
-## Schematic: input power — estimated time: 2–3 hours
+## 2. Schematic: 5 V input
 
-I started with the 5 V input and the DC jack. This rail feeds the two regulators and the rest of the board. I kept the power entry and protection/decoupling parts together so it was easier to check where power goes.
+I added the DC jack and the 5 V input parts first. This is where the power comes into the board, before the lower voltage rails. The cropped KiCad view shows the connector and its nearby connections, instead of the whole massive sheet.
 
-![Current full schematic](assets/schematic/QuinexPCB.svg)
+**Time:** not recorded.
 
-Next I needed the lower voltage rails for the switch chip.
+![KiCad schematic crop of DC input](assets/journal/dc-input.svg)
 
-## Schematic: 3.3 V and 1.1 V rails — estimated time: 4–6 hours
+## 3. Schematic: 3.3 V regulator
 
-I added the AP63201WU and AP63301WU regulator sections with their inductors, capacitors and feedback parts. I checked the names of the 3.3 V and 1.1 V nets against the switch pins. Power sections were the part where I had to slow down and actually follow every connection.
+I added the AP63201WU section for the 3.3 V rail, with its inductor, capacitors and feedback network. I wanted the power path and the feedback path to be easy to follow because that is the bit I kept checking twice.
 
-![Current PCB with the power components](docs/renders/pcb-top.png)
+**Time:** not recorded.
 
-Next was the main switch chip and its clock.
+![KiCad schematic crop of 3.3 V regulator](assets/journal/regulator-3v3.svg)
 
-## Schematic: switch controller and clock — estimated time: 4–6 hours
+## 4. Schematic: 1.1 V regulator
 
-I connected the RTL8370N-VB-CG and the 25 MHz crystal. The chip has a lot of pins, so I used clear net names for the ports, LEDs and power rails. That made the drawing a bit less scary to read.
+The switch also needs the 1.1 V rail. I added the AP63301WU section and its surrounding passives. Two switching supplies on one board meant I had to keep the net names and the two feedback networks straight. My brain was not a fan of doing this at midnight.
 
-![Current schematic](assets/schematic/QuinexPCB.svg)
+**Time:** not recorded.
 
-Next I connected the six Ethernet ports.
+![KiCad schematic crop of 1.1 V regulator](assets/journal/regulator-1v1.svg)
 
-## Schematic: RJ45 ports and LEDs — estimated time: 5–7 hours
+## 5. Schematic: switch controller
 
-I added six HR911130A RJ45 connectors with magnetics and connected the port signals and LED lines. I checked the repeated port names so the connectors did not end up mixed together. The schematic now shows the full path from the switch to the jacks.
+Then I connected the RTL8370N-VB-CG. It has a lot of pins, so I named the Ethernet port signals, LED lines and supply nets. The cropped schematic is the controller area. I still needed to check each repeated port against its connector.
 
-![Current schematic showing the complete design](assets/schematic/QuinexPCB.svg)
+**Time:** not recorded.
 
-Next was moving it all onto the board.
+![KiCad schematic crop of switch controller](assets/journal/switch-controller.svg)
 
-## PCB layout: outline and placement — estimated time: 4–6 hours
+## 6. Schematic: crystal
 
-I made the four layer PCB, placed the switch, the six RJ45 connectors, power input and support parts, then fitted the outline and mounting holes around them. The finished board measures 90.75 × 65 mm. I also looked at the 3D view because a footprint can look fine in 2D and still look pretty weird as a physical part.
+I added the 25 MHz crystal and its nearby parts for the switch clock. This is a small part of the sheet, but the clock connection matters quite a lot more than its size suggests.
 
-![Current PCB layout](assets/pcb-layout.svg)
+**Time:** not recorded.
 
-Next was routing. Lots of it.
+![KiCad schematic crop of crystal circuit](assets/journal/clock.svg)
 
-## PCB routing: top layer — estimated time: 4–6 hours
+## 7. Schematic: six RJ45 ports
 
-I routed the top copper around the placed parts, keeping the component connections readable. This is the current top layer export.
+I connected the six HR911130A sockets with magnetics to the switch port nets and LED lines. The two crops show the upper and middle connector groups; the remaining sockets use the same style of connection. Keeping the repeated signals from crossing into the wrong port took some attention.
+
+**Time:** not recorded.
+
+![KiCad schematic crop of upper RJ45 ports](assets/journal/rj45-ports-top.svg)
+
+![KiCad schematic crop of middle RJ45 ports](assets/journal/rj45-ports-middle.svg)
+
+## 8. PCB placement and four layer routing
+
+I placed the switch, six sockets, regulators and input parts on the 90.75 × 65 mm board. Then I routed the four copper layers. The images below are the current KiCad exports of each layer, not old in-progress screenshots.
+
+**Time:** not recorded.
 
 ![Current F.Cu routing](assets/routing-f-cu.svg)
-
-Next were the inner layers.
-
-## PCB routing: inner layers — estimated time: 5–7 hours
-
-I used both inner copper layers in the four layer stackup. I checked the power and signal connections through the vias and kept the layer names in the exports so someone else can inspect them too.
 
 ![Current In1.Cu routing](assets/routing-in1-cu.svg)
 
 ![Current In2.Cu routing](assets/routing-in2-cu.svg)
 
-Next I finished the bottom side.
-
-## PCB routing: bottom layer and review — estimated time: 5–7 hours
-
-I finished the remaining routes on B.Cu and reviewed the whole layout in KiCad. I also checked the component 3D models and their positions so the board render matches the physical assembly better.
-
 ![Current B.Cu routing](assets/routing-b-cu.svg)
 
-![Current rear view](docs/renders/pcb-rear.png)
+## 9. 3D models and enclosure
 
-Next was the enclosure and the files someone would need to build it.
+I checked the board in 3D and prepared the 3D printable case with its desk and removable DIN rail mounting options. The case needs the sockets and power jack to remain accessible. The image below is the current assembly render.
 
-## Enclosure and exports — estimated time: 6–10 hours
+**Time:** not recorded.
 
-I designed a 3D printable case for desktop use with a removable DIN 35 mm mount. I exported the CAD assembly and PCB production files and put the editable KiCad and CAD sources in the repo. The case is designed around the connector positions on the board.
+![Current enclosure and PCB assembly](docs/renders/enclosure-studio.png)
 
-![Current enclosure assembly](assets/case-assembly.png)
+## 10. Repository and production files
 
-Next is ordering, assembly and testing. I will add real build photos and results when I do that.
+I put the editable KiCad project, BOM, CAD source, STEP export and PCB production files in the repo. Git records the first import on 29 November 2026 and the production files shortly after. That is a publication event, not evidence that the whole design took a couple of minutes.
 
-## Time summary
+**Time:** the Git commit timestamps are recorded; time spent preparing the files is not.
 
-- Planning and schematic: **estimated 16–24 hours**
-- PCB placement and four layer routing: **estimated 18–26 hours**
-- Enclosure and exports: **estimated 6–10 hours**
-- **Total estimated effort: 40–60 hours. Tracked hours: not verifiable from the available files.**
+![Current PCB render](docs/renders/pcb-top.png)
 
-The Git history starts with a project import on 29 November 2026. It doesn't record the earlier design sessions or how long they took. These estimates should not be submitted as tracked hours. If I find my dated notes or screenshots I can add the real sessions.
+## What happens next
 
-
+The files show a completed digital design. I still need physical build photos, assembly notes and actual test results once I have the board. From now on I can make a new entry after each real work session, record the start/end time and attach a screenshot or photo made during that session. I won't submit these retrospective sections as hourly tracked time.
 
