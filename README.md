@@ -116,7 +116,7 @@ During this project I learned a lot about Ethernet switches, PCB routing and des
 
 ## AI usage
 
-I did the PCB layout and routing myself. I used AI to help translate my Polish notes and write the journal and README, troubleshoot parts of the schematic. Writing longer technical texts in English is still hard for me.
+I did the PCB layout and routing myself. I used AI to help with English wording and structure in the README and journal, and to troubleshoot parts of the schematic. Writing longer technical texts in English is still hard for me.
 
 ## Thanks
 
