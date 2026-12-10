@@ -4,9 +4,9 @@ These notes reconstruct the design stages from the project files. I did not log 
 
 ## Design note #01: Idea and rough plan
 
-I wanted a six-port switch I could actually use at home. The basic shape of the project is: one board, six RJ45 ports, a 5 V input and a case that works on a desk or on DIN 35 mm. The case already made me think about where every socket would face.
+I wanted a six-port switch I could actually use at home. My friends talk about networking a lot and I thought building my own one would be more fun than just buying another box. The plan was a four-layer PCB and a case that works on a desk or on DIN 35 mm. Simple idea on paper. Six big sockets made it less simple pretty fast.
 
-The image below is only a look at the finished digital assembly. It shows where the idea ended up, not what was on my screen on day one.
+The image is the finished digital assembly, just to show what the idea turned into.
 
 **Estimated time:** 30 minutes.
 
@@ -26,9 +26,7 @@ The important thing here was matching the electrical job of each part to its foo
 
 ## Design note #03: Schematic: DC jack and 5 V input
 
-I started the power drawing with DC1 and the 5 V net. This is the entry point for the whole board, so I wanted the power path to be easy to follow before adding the converters.
-
-The jack itself is a simple part. The useful check was following its 5 V and ground connections into the rest of the supply, not spending a whole hour drawing a jack symbol.
+DC1 and the 5 V net came first. This was one of the easy schematic bits: the jack has a pretty clear job. I mainly followed where 5 V and ground went before adding the converters. No need to pretend drawing one jack was an epic boss fight.
 
 **Estimated time:** 30 minutes.
 
@@ -37,9 +35,9 @@ The jack itself is a simple part. The useful check was following its 5 V and gro
 
 ## Design note #04: Schematic: 3.3 V buck
 
-I drew the AP63201WU section with L5, input and output capacitors and the feedback resistors. This rail goes to the switch and its support parts. I double checked the SW, BST and FB connections because a regulator can look neat and still be wired wrong.
+The AP63201WU section was a different story. I added L5, the input and output capacitors and the feedback resistors for 3.3 V. I checked SW, BST and FB against the actual connections because a regulator can look completely normal on the page while one tiny wire ruins the whole rail.
 
-The feedback divider and the SW/BST side need more care than the input label. A small wiring mistake here would affect the whole 3.3 V rail, so this was one of the denser schematic blocks.
+This was the part where I slowed down. The feedback network is small but it decides what voltage the switch gets.
 
 **Estimated time:** 1.5 hours.
 
@@ -48,9 +46,7 @@ The feedback divider and the SW/BST side need more care than the input label. A 
 
 ## Design note #05: Schematic: 1.1 V buck
 
-Then I added the AP63301WU section for the 1.1 V rail. It needed its own inductor, capacitors and feedback network. Having two similar supplies on one sheet made the net labels extra important.
-
-I kept this regulator separate from the 3.3 V section so the two inductors and resistor values would not get mixed up. Similar-looking power blocks are where copy mistakes hide.
+Then came the AP63301WU for 1.1 V. The block looks a bit like the 3.3 V supply, which makes it tempting to copy everything and move on. I kept its inductor, capacitors and feedback values separate so the two rails would not quietly become the same circuit. That would be a pretty cursed shortcut.
 
 **Estimated time:** 1.5 hours.
 
@@ -70,9 +66,7 @@ The current schematic shows the corrected regulator connections. This note is ab
 
 ## Design note #07: Schematic: RTL8370N power and port nets
 
-I added the main switch symbol and its supply connections, then named the port signals. There are so many pins that I did not want to rely on following long wires across the whole sheet. My eyes deserved a break.
-
-Power pins, MDI pairs and LED pins all meet in this one device. The tricky bit was keeping a consistent naming pattern across six ports so the schematic stayed readable.
+U1 is the RTL8370N-VB-CG and it has a lot of pins. I connected the supplies and named the MDI pairs, LED lines and port nets instead of dragging wires across half the sheet. This one was harder mostly because of the amount of repeated detail. One typo in a port name could send me looking in the wrong place later.
 
 **Estimated time:** 1.5 hours.
 
@@ -81,9 +75,7 @@ Power pins, MDI pairs and LED pins all meet in this one device. The tricky bit w
 
 ## Design note #08: Schematic: 25 MHz clock
 
-I connected X1 and the nearby clock parts to the switch. The crystal area is small, but a missing or wrong clock would stop the whole thing from starting.
-
-The clock area was shorter to draw than the Ethernet sections. It still needed a close look because the switch depends on this signal to start.
+I added the 25 MHz crystal and its nearby connections. The drawing itself was quick compared with the six Ethernet ports. Still, the clock is not really a place to freestyle: if the switch cannot get its clock, the rest of the board can be perfect and it still will not start.
 
 **Estimated time:** 30 minutes.
 
@@ -103,9 +95,7 @@ This group introduced the pattern for the repeated sockets. I followed the pair 
 
 ## Design note #10: Schematic: remaining RJ45 ports and LEDs
 
-I repeated the port connections for the remaining sockets and their LED signals, then checked the port names so the repeated blocks did not get mixed up. Repetition is nice until you copy one wrong label five times.
-
-The later connector blocks were repetitive, which made them quicker to draw but easier to mislabel. I checked the port number and LED names as a pair.
+After the first connector group, the other RJ45 blocks were quicker. Same idea, different port number. The annoying part was checking that the MDI and LED labels followed the right socket. Copying a wrong label five times would be very efficient, just not in a good way.
 
 **Estimated time:** 1.5 hours.
 
@@ -125,9 +115,9 @@ This is a whole-sheet reference for the final schematic review. It does not show
 
 ## Design note #12: PCB: outline and mounting holes
 
-I made the four-layer board outline and planned the mounting holes. The finished outline is about 90.75 by 65 mm. I needed room for the case fasteners and the connector bodies, not just for copper.
+I set the board outline to about 90.75 by 65 mm and planned the mounting holes. The outline itself was easy to draw, but it affects everything around it: the connector openings, case supports and fasteners. If I change it later the enclosure gets homework too.
 
-The board boundary and holes are mechanical constraints as well as an electrical canvas. The image below isolates Edge.Cuts; the mounting holes remain visible in the editable PCB source. If these move late, the enclosure and connector openings also have to move.
+The image shows only Edge.Cuts from KiCad. The mounting holes are in the editable PCB file.
 
 **Estimated time:** 1 hour.
 
@@ -136,9 +126,7 @@ The board boundary and holes are mechanical constraints as well as an electrical
 
 ## Design note #13: PCB: RJ45 row placement
 
-I lined up the five front-facing RJ45 sockets and placed the other socket to fit the enclosure idea. The row had to be straight and reachable once the lid was on. Here is that part of the current KiCad layout.
-
-The front RJ45 row sets the edge of the enclosure. Spacing those large through-hole parts was a mechanical placement task before it became a routing task.
+I lined up the five front-facing RJ45 sockets and placed the other one for the case layout. This was a bit of a puzzle because the row had to look straight, clear the board edge and still be reachable with the lid on. Big through-hole connectors do not politely move out of the way.
 
 **Estimated time:** 1 hour.
 
@@ -169,9 +157,7 @@ The regulators and jack had to fit around the large connector footprints. This i
 
 ## Design note #16: PCB: small parts and 3D footprint check
 
-I placed the passives and looked over the footprints in the 3D view. Some imported 3D models needed alignment so the rendered component bodies matched the PCB surface. A 3D model floating around is a bad way to measure a case.
-
-The 3D view helped catch imported model offsets. That is different from moving the electrical footprint, because a nice render must still agree with the actual pads.
+I placed the smaller parts and checked the PCB in 3D. A few imported models needed alignment so the bodies sat where the real components should. The electrical footprints and pads stay put; moving a model just to make a render pretty would not fix a bad footprint. The 3D view was useful here, even if it did expose more stuff to fix.
 
 **Estimated time:** 1 hour.
 
@@ -180,9 +166,7 @@ The 3D view helped catch imported model offsets. That is different from moving t
 
 ## Design note #17: Routing: F.Cu
 
-I routed the top copper around the placed parts. This layer carries a lot of the visible connections from the switch to its nearby components. The image is the current top-layer KiCad export.
-
-Top copper was the first routing view I could inspect directly. The dense area around the switch takes more work than a straight power line, no surprise there.
+F.Cu was the busy routing pass. There are loads of signals leaving the switch, so this needed more patience than drawing one wide power trace. I worked around the dense U1 area and checked the current top-layer export afterwards. It started to look like a real PCB here, finally.
 
 **Estimated time:** 2 hours.
 
@@ -191,9 +175,7 @@ Top copper was the first routing view I could inspect directly. The dense area a
 
 ## Design note #18: Routing: B.Cu
 
-I finished the bottom copper connections and checked them with the rest of the stackup. The rear view also helped me see the through-hole connector pins and mounting area.
-
-The bottom export shows the other side of the through-hole sockets and the remaining tracks. It is also a good reminder that the back of the PCB is real, not free space.
+I finished the remaining routes on B.Cu and checked how they met the vias and through-hole parts. This side was easier to read once the top was already mostly sorted, but it was still possible to miss a connection by only staring at the front of the board. The back is not a magical empty layer sadly.
 
 **Estimated time:** 2 hours.
 
@@ -213,9 +195,7 @@ The PCB export and render show the current revision. Manufacturing files should 
 
 ## Design note #20: CAD: desk enclosure
 
-I designed the printable case around the board and its connectors. The PCB needs to sit on actual supports, with openings for the RJ45 row and the DC jack. The case can stand on a desk with rubber feet.
-
-The desk case needs supports for the PCB and openings that still let fingers and cables reach the connectors. A box with six sockets trapped inside would be a pretty bad switch.
+I built the desk case around the actual board, not just its outline. The PCB needs supports, the RJ45 row needs openings and the DC jack needs room for a plug. This part was fun because it finally looked like a device, but fitting six sockets without trapping them inside the plastic took a few checks.
 
 **Estimated time:** 1.5 hours.
 
@@ -224,9 +204,7 @@ The desk case needs supports for the PCB and openings that still let fingers and
 
 ## Design note #21: CAD: removable DIN mount
 
-I added the DIN 35 mm mounting option as a removable part. I wanted the same switch to work on a desk without a giant rail clip hanging off it. The assembled CAD view shows the current case idea.
-
-The removable rail mount is a separate mechanical option. That lets the same enclosure work on a desk without needing a rail just to keep it upright.
+I made the DIN 35 mm mount removable. The same case can then sit on a desk without a rail clip sticking out for no reason. This was a nicer mechanical problem than the pin jungle in the schematic: the pieces either fit together in CAD or they obviously do not.
 
 **Estimated time:** 1.5 hours.
 
@@ -246,9 +224,7 @@ These renders are presentation material made from the current CAD and PCB. They 
 
 ## Design note #23: BOM and order cost
 
-I matched the electronic parts to the BOM and the LCSC cart, then kept the PCB quote separate. The README shows the quoted order totals and what is not included yet, like printing and fasteners.
-
-The cart image records a quoted purchase total, not a price that stays valid forever. The BOM also distinguishes what is fitted on one board from minimum purchase quantities.
+I matched the electronic BOM to the LCSC cart and kept the PCB quote separate. This was not the exciting bit, but it matters if someone wants to know what they actually have to buy. A resistor can cost almost nothing on one board and still come in a pack of 100. My wallet noticed the difference.
 
 **Estimated time:** 1.5 hours.
 
@@ -269,6 +245,8 @@ The production ZIP and CSV files are outputs from the editable PCB source. This 
 ## About the times and pictures
 
 After removing the two quick inner-layer notes, the rounded estimates above total **27 hours**. They are my best retrospective guess for the design tasks, not a record of hours actually tracked. Every image is a relevant view of the **current** design, not proof of what existed at the time of an older note. I still need real dated assembly photos, measurements and test results when the board is built.
+
+
 
 
 
